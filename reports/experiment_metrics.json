@@ -1,0 +1,165 @@
+{
+  "generated_on": "2026-11-30",
+  "execution_environment": "persistent cloud Jupyter workspace",
+  "note": "Metrics are from a separate cloud-Jupyter run. The committed Colab notebooks have not yet been re-executed end-to-end.",
+  "credit_card": {
+    "dataset": "mlg-ulb/creditcardfraud",
+    "rows": 284807,
+    "fraud_cases": 492,
+    "fraud_rate": 0.0017275,
+    "missing_values": 0,
+    "exact_duplicate_rows": 1081,
+    "chronological_split": {
+      "train": {
+        "rows": 170884,
+        "fraud_cases": 360
+      },
+      "validation": {
+        "rows": 56961,
+        "fraud_cases": 57
+      },
+      "test": {
+        "rows": 56962,
+        "fraud_cases": 75
+      }
+    },
+    "model": {
+      "type": "RandomForestClassifier",
+      "n_estimators": 250,
+      "max_depth": 14,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "random_state": 73,
+      "training_sample": {
+        "fraud_rows": 360,
+        "legitimate_rows": 7200,
+        "total_rows": 7560
+      },
+      "threshold_selection": "maximize F2 on validation",
+      "selected_threshold": 0.73023224
+    },
+    "validation": {
+      "average_precision": 0.756712,
+      "roc_auc": 0.968642,
+      "precision": 0.913043,
+      "recall": 0.736842,
+      "f1": 0.815534,
+      "f2": 0.766423,
+      "brier": 0.001441,
+      "tn": 56900,
+      "fp": 4,
+      "fn": 15,
+      "tp": 42
+    },
+    "test": {
+      "average_precision": 0.786211,
+      "roc_auc": 0.981724,
+      "precision": 0.881356,
+      "recall": 0.693333,
+      "f1": 0.776119,
+      "f2": 0.724234,
+      "brier": 0.001287,
+      "tn": 56880,
+      "fp": 7,
+      "fn": 23,
+      "tp": 52
+    }
+  },
+  "paysim": {
+    "dataset": "ealaxi/paysim1",
+    "synthetic": true,
+    "rows": 6362620,
+    "fraud_cases": 8213,
+    "fraud_rate": 0.0012908,
+    "missing_values": 0,
+    "chronological_split": {
+      "train_steps": "1-323",
+      "validation_steps": "324-378",
+      "test_steps": "379-743",
+      "train": {
+        "rows": 4463587,
+        "fraud_cases": 3643,
+        "fraud_rate": 0.0008162
+      },
+      "validation": {
+        "rows": 980416,
+        "fraud_cases": 564,
+        "fraud_rate": 0.0005753
+      },
+      "test": {
+        "rows": 918617,
+        "fraud_cases": 4006,
+        "fraud_rate": 0.0043609
+      }
+    },
+    "training_sample": {
+      "fraud_rows": 3643,
+      "legitimate_rows": 111458,
+      "total_rows": 115101,
+      "negative_sampling_rate": 0.025
+    },
+    "model": {
+      "type": "RandomForestClassifier",
+      "n_estimators": 120,
+      "max_depth": 12,
+      "min_samples_leaf": 5,
+      "max_features": "sqrt",
+      "random_state": 2026,
+      "threshold_selection": "maximize F2 on validation"
+    },
+    "balance_rich_model": {
+      "selected_threshold": 0.7741515,
+      "validation": {
+        "average_precision": 1,
+        "roc_auc": 1,
+        "precision": 1,
+        "recall": 1,
+        "f2": 1,
+        "fp": 0,
+        "fn": 0,
+        "tp": 564
+      },
+      "test": {
+        "average_precision": 0.999999,
+        "roc_auc": 1,
+        "precision": 1,
+        "recall": 0.998003,
+        "f2": 0.998402,
+        "fp": 0,
+        "fn": 8,
+        "tp": 3998
+      },
+      "interpretation": "Near-perfect results are likely driven by synthetic simulator balance patterns; not a credible real-world estimate."
+    },
+    "no_balance_model": {
+      "selected_threshold": 0.5379409,
+      "validation": {
+        "average_precision": 0.158754,
+        "roc_auc": 0.912008,
+        "precision": 0.288952,
+        "recall": 0.180851,
+        "f2": 0.195477,
+        "fp": 251,
+        "fn": 462,
+        "tp": 102
+      },
+      "test": {
+        "average_precision": 0.253528,
+        "roc_auc": 0.917914,
+        "precision": 0.789109,
+        "recall": 0.198952,
+        "f2": 0.233944,
+        "fp": 213,
+        "fn": 3209,
+        "tp": 797
+      },
+      "features": [
+        "step",
+        "amount",
+        "log1p_amount",
+        "one_hot_transaction_type"
+      ],
+      "interpretation": "Conservative sensitivity benchmark; recall is low and prevalence shifts across time periods."
+    }
+  }
+}
