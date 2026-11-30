@@ -1,0 +1,29 @@
+# Datasets and generated artifacts
+data/raw/**
+data/processed/**
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+models/
+outputs/
+reports/generated/
+*.csv
+*.parquet
+*.joblib
+*.pkl
+*.npy
+*.npz
+
+# Credentials and environment files
+.env
+.env.*
+!.env.example
+kaggle.json
+**/kaggle.json
+
+# Python/Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
